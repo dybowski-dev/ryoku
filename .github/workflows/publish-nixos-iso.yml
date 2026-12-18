@@ -8,7 +8,7 @@ name: Publish the offline NixOS ISO
 # once this file is on the default branch; until then pushes do it.
 on:
   push:
-    branches: [unstable-dev]
+    branches: [wip/nixos-iso-r2]
   schedule:
     - cron: '47 */3 * * *'
   workflow_dispatch:

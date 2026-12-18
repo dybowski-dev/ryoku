@@ -1,0 +1,19 @@
+name: wip probe
+on:
+  push:
+    branches: [wip/nixos-iso-r2]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sync-unstable-result
+          repository: Ryoku-dev/Ryoku-on-NixOS
+          run-id: 50250194573
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/probe
+      - run: ls -la "$RUNNER_TEMP/probe"
